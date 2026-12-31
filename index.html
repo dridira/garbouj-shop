@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قربوج شوب</title>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--leaf:#56775a;--deep:#1b3323;--mint:#c9d5c6;--frost:#e9efe7;--stripe:#98c29d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--mint);color:var(--deep);font-family:Tajawal,system-ui,sans-serif;line-height:1.5}
+h1,h2,h3{font-family:"El Messiri",Tajawal,serif}
+header{background:radial-gradient(120% 130% at 50% 0,#789878,var(--leaf) 60%,#466449);color:var(--frost);padding:18px 20px 52px;text-align:center;border-radius:0 0 34px 34px}
+.top{display:flex;justify-content:flex-end}
+.top button{background:none;border:1px solid var(--stripe);color:var(--frost);border-radius:20px;padding:4px 14px;font:inherit}
+h1{font-size:2.8rem;margin-top:8px}
+main{max-width:1200px;margin:-24px auto 0;padding:0 14px 30px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+main article{flex:1 1 260px;max-width:360px}
+article{background:linear-gradient(160deg,#f4f7f2,#dbe5da);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 24px -14px #1b332399,inset 0 1px 0 #fff}
+.main{width:calc(100% - 16px);margin:8px 8px 0;border-radius:18px;display:block}
+.thumbs{display:grid;grid-template-columns:repeat(4,56px);gap:8px;padding:8px 8px 0;justify-content:center}
+.thumbs button{width:56px;height:56px;border:2px solid transparent;border-radius:14px;overflow:hidden;background:none}
+.thumbs button[aria-pressed=true]{border-color:var(--leaf)}
+.thumbs img{width:100%;display:block}
+.info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+h3{font-size:1.1rem}
+.price{color:var(--leaf);font-weight:700}
+.buy{margin-top:auto;background:var(--deep);color:var(--frost);border:0;border-radius:30px;padding:10px;font:700 1rem Tajawal,sans-serif}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #d9a441;outline-offset:2px}
+footer{text-align:center;padding:10px 20px 30px}
+.veil{position:fixed;inset:0;background:#213524aa;display:none;align-items:flex-end;justify-content:center}
+.veil.on{display:flex}
+.sheet{background:var(--frost);width:100%;max-width:440px;border-radius:18px 18px 0 0;padding:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));max-height:92%;overflow:auto}
+.bubble{background:#d6e8d3;border-radius:20px;padding:8px;margin:10px 0 14px;max-width:270px}
+.bubble img{width:100%;display:block;border-radius:14px}
+.bubble p{margin-top:6px;white-space:pre-line}
+.go{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:30px;padding:12px;margin-top:8px;font:700 1rem Tajawal,sans-serif;color:#fff;background:#2f6b45}
+.go.m{background:#2c5d9b}
+.x{background:none;border:0;color:var(--deep);font:inherit;width:100%;padding:10px}
+#note{font-size:1rem;font-weight:700;margin-top:8px}
+.bubble p{overflow-wrap:anywhere}
+#owner{max-width:520px;margin:-24px auto 16px;padding:0 14px}
+#owner[hidden],main[hidden]{display:none}
+.box,.row{background:var(--frost);border-radius:22px;padding:14px;margin-bottom:12px;display:flex;gap:10px}
+.box{flex-direction:column}
+.row{align-items:center}
+.row img{width:64px;height:64px;border-radius:14px}
+.row b{flex:1}
+label{display:grid;gap:4px}
+input{font:inherit;padding:9px;border-radius:12px;border:1px solid var(--leaf);width:100%;background:#fff;color:var(--deep)}
+.row input{width:80px}
+.del,#mode{background:none;border:1px solid var(--leaf);border-radius:20px;padding:6px 14px;font:inherit;color:var(--deep)}
+.del.sure{background:#8b2f25;color:#fff}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><button id="lang">Français</button></div>
+  <h1 id="name"></h1>
+  <p id="tag"></p>
+</header>
+<main id="grid"></main>
+<section id="owner" hidden>
+<form id="login" class="box"><label><span data-t="email"></span><input id="em" type="email" dir="ltr" autocomplete="username" required></label>
+<label><span data-t="pass"></span><input id="pw" type="password" dir="ltr" autocomplete="current-password" required></label>
+<button class="buy" data-t="login"></button><p id="lsay" aria-live="polite"></p></form>
+<div id="panel" hidden>
+<p id="say" aria-live="polite" style="text-align:center;background:var(--frost);border-radius:14px"></p>
+<div class="box"><h2 data-t="set"></h2>
+<label><span data-t="num"></span><input id="num" type="tel" dir="ltr" placeholder="216 XX XXX XXX"></label>
+<label><span data-t="fb"></span><input id="fbk" dir="ltr" placeholder="facebook.com/..."></label></div>
+<form id="add" class="box"><h2 data-t="add"></h2>
+<label><span data-t="na"></span><input id="na" dir="rtl"></label>
+<label><span data-t="nf"></span><input id="nf" dir="ltr"></label>
+<label><span data-t="pr"></span><input id="pr" type="number" min="0" step="0.5" inputmode="decimal"></label>
+<label><span data-t="ph"></span><input id="ph" type="file" accept="image/*" multiple></label>
+<button class="buy" data-t="save"></button></form>
+<div id="list"></div><p style="text-align:center"><button class="del" id="out" data-t="out"></button></p></div></section>
+<footer id="foot"></footer>
+<p style="text-align:center;padding-bottom:30px"><button id="mode" hidden></button></p>
+<div class="veil" id="veil"><div class="sheet" role="dialog" aria-modal="true">
+  <h2 id="st"></h2>
+  <div class="bubble"><div id="pic"></div><p id="msg"></p></div>
+  <a class="go" id="wa" target="_blank" rel="noopener"></a>
+  <button class="go m" id="ms"></button>
+  <p id="note" aria-live="polite"></p>
+  <button class="x" id="close"></button>
+</div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="data.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyDeneyDx8wZAsmE129PHbKpJeSGiRn3_7U",authDomain:"garbouj-shop.firebaseapp.com",projectId:"garbouj-shop",storageBucket:"garbouj-shop.firebasestorage.app",messagingSenderId:"464319066786",appId:"1:464319066786:web:9f3e58a09bd8a81a5bddfb"});
+const db=firebase.firestore(),auth=firebase.auth(),dishes=db.collection("dishes"),conf=db.doc("settings/shop");
+const T={
+ar:{name:"قربوج شوب",tag:"أواني مختارة لدارك. اختار اللي يعجبك وابعثلنا.",buy:"شراء",email:"الإيميل",pass:"كلمة السر",login:"دخول",out:"خروج",bad:"الإيميل أو كلمة السر غالطين.",err:"ما تسجلش. ثبتي الأنترنات وقواعد Firebase.",wait:"استني...",big:"برشا تصاور. اختاري أقل.",set:"أرقام التواصل",num:"رقم الواتساب",fb:"رابط صفحة الفيسبوك",exp:"تحميل ملف المحل (data.js)",how:"التغييرات تظهر للحرفاء بعد ما تحطي ملف data.js الجديد في الاستضافة.",cur:"د.ت",own:"لوحة صاحبة المحل",shop:"ارجع للمحل",add:"زيد ماعون جديد",na:"الاسم بالعربية",nf:"الاسم بالفرنسية (اختياري)",pr:"السوم بالدينار",ph:"التصاور",save:"أضف للمحل",del:"فسخ",sure:"متأكدة؟ اضغطي مرة أخرى",need:"اكتبي الاسم واختاري تصويرة.",done:"تزاد للمحل.",full:"التغيير ما تحفظش: الذاكرة معبية.",ask:"السعر في المحادثة",st:"هكا باش تكون رسالتك",hi:"عسلامة، نحب نشري",wa:"أرسل عبر واتساب",ms:"انسخ وافتح ميسنجر",close:"رجوع",foot:"الدفع والتوصيل نتفاهمو عليهم في المحادثة.",ok:"تنسخت الرسالة. الصقها في ميسنجر وابعثها.",no:"انسخ الرسالة اللي فوق والصقها في ميسنجر.",other:"Français"},
+fr:{name:"Garbouj Shop",tag:"De la vaisselle choisie pour votre maison. Choisissez une pièce et écrivez-nous.",buy:"Acheter",email:"E-mail",pass:"Mot de passe",login:"Se connecter",out:"Se déconnecter",bad:"E-mail ou mot de passe incorrect.",err:"Non enregistré. Vérifiez la connexion et les règles Firebase.",wait:"Patientez...",big:"Trop de photos. Choisissez-en moins.",set:"Contacts",num:"Numéro WhatsApp",fb:"Lien de la page Facebook",exp:"Télécharger le fichier (data.js)",how:"Les clients voient les changements après l’envoi du nouveau data.js sur l’hébergement.",cur:"DT",own:"Espace propriétaire",shop:"Retour à la boutique",add:"Ajouter un article",na:"Nom en arabe",nf:"Nom en français (facultatif)",pr:"Prix en dinars",ph:"Photos",save:"Ajouter à la boutique",del:"Supprimer",sure:"Sûre ? Appuyez encore",need:"Écrivez le nom et choisissez une photo.",done:"Article ajouté.",full:"Changement non enregistré : mémoire pleine.",ask:"Prix en message",st:"Voici à quoi ressemblera votre message",hi:"Bonjour, je voudrais acheter",wa:"Envoyer sur WhatsApp",ms:"Copier et ouvrir Messenger",close:"Retour",foot:"Le paiement et la livraison se règlent dans la discussion.",ok:"Message copié. Collez-le dans Messenger et envoyez-le.",no:"Copiez le message ci-dessus et collez-le dans Messenger.",other:"العربية"}};
+let L="ar",cur=0,text="",PHONE="",PAGE="",ready=false,live=[],pick={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const defaults=SHOP.items.map((p,i)=>({id:"d"+i,ar:p[1],fr:p[2],price:p[3]||0,imgs:p[0].map(k=>SHOP.img[k]),t:i}));
+const items=()=>ready?live:defaults;
+const name=p=>p[L=="ar"?"ar":"fr"];
+function render(){
+ const t=T[L],on=location.hash=="#owner",user=auth.currentUser;
+ document.documentElement.lang=L;document.documentElement.dir=L=="ar"?"rtl":"ltr";
+ $("name").textContent=t.name;$("tag").textContent=t.tag;$("foot").textContent=t.foot;$("lang").textContent=t.other;
+ $("owner").hidden=!on;$("grid").hidden=on;$("mode").hidden=!on;$("mode").textContent=t.shop;
+ $("login").hidden=!!user;$("panel").hidden=!user;
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+ $("grid").innerHTML=items().map(p=>{const n=esc(name(p)),j=pick[p.id]||0;return `<article><img class="main" src="${p.imgs[j]||p.imgs[0]}" alt="${n}"><div class="thumbs">${p.imgs.map((s,k)=>`<button data-id="${p.id}" data-j="${k}" aria-pressed="${k==j}" aria-label="${n} ${k+1}"><img src="${s}" alt=""></button>`).join("")}</div><div class="info"><h3>${n}</h3><div class="price">${p.price?p.price+" "+t.cur:t.ask}</div><button class="buy" data-buy="${p.id}">${t.buy}</button></div></article>`}).join("");
+ $("list").innerHTML=ready?live.map(p=>`<div class="row"><img src="${p.imgs[0]}" alt=""><b>${esc(name(p))}</b><input type="number" min="0" step="0.5" data-price="${p.id}" value="${p.price||""}" aria-label="${t.pr}" placeholder="${t.cur}"><button class="del" data-del="${p.id}">${t.del}</button></div>`).join(""):"";
+}
+$("grid").onclick=e=>{
+ const th=e.target.closest("[data-j]");if(th){pick[th.dataset.id]=+th.dataset.j;render();return}
+ const b=e.target.closest("[data-buy]");if(!b)return;
+ const p=items().find(x=>x.id==b.dataset.buy),t=T[L];
+ text=`${t.hi}: ${name(p)}${p.price?" ("+p.price+" "+t.cur+")":""}`;
+ if(ready)text+=`\n${location.origin}/p/${p.id}?i=${pick[p.id]||0}`;
+ $("st").textContent=t.st;$("pic").innerHTML=`<img src="${p.imgs[pick[p.id]||0]||p.imgs[0]}" alt="">`;$("msg").textContent=text;
+ $("wa").textContent=t.wa;$("wa").href=`https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+ $("ms").textContent=t.ms;$("close").textContent=t.close;$("note").textContent="";
+ $("wa").style.display=PHONE?"":"none";$("ms").style.display=PAGE?"":"none";
+ $("veil").classList.add("on");
+};
+$("ms").onclick=()=>{
+ const done=k=>$("note").textContent=T[L][k];
+ try{navigator.clipboard.writeText(text).then(()=>done("ok"),()=>done("no"))}catch(e){done("no")}
+ window.open(`https://m.me/${PAGE}?text=${encodeURIComponent(text)}`,"_blank","noopener");
+};
+$("close").onclick=()=>$("veil").classList.remove("on");
+$("veil").onclick=e=>{if(e.target==$("veil"))$("veil").classList.remove("on")};
+$("lang").onclick=()=>{L=L=="ar"?"fr":"ar";render()};
+$("mode").onclick=()=>{location.hash="shop"};
+onhashchange=()=>{render();scrollTo(0,0)};
+
+// live data
+conf.onSnapshot(s=>{const d=s.data();ready=!!d;PHONE=d&&d.phone||"";PAGE=d&&d.page||"";$("num").value=PHONE;$("fbk").value=PAGE;render()},()=>render());
+dishes.orderBy("t").onSnapshot(s=>{live=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>render());
+
+// owner
+const say=k=>$("say").textContent=k?T[L][k]:"";
+const run=async job=>{say("wait");try{await job();say("")}catch(e){console.error(e);say("err")}};
+auth.onAuthStateChanged(async u=>{
+ render();if(!u)return;
+ // first sign-in: copy the two starting dishes into the database
+ run(async()=>{if((await conf.get()).exists)return;const w=db.batch();
+  defaults.forEach(({id,...p})=>w.set(dishes.doc(id),p));w.set(conf,{phone:"",page:""});await w.commit()});
+});
+$("login").onsubmit=async e=>{e.preventDefault();$("lsay").textContent=T[L].wait;
+ try{await auth.signInWithEmailAndPassword($("em").value.trim(),$("pw").value);$("lsay").textContent="";$("pw").value=""}catch(x){$("lsay").textContent=T[L].bad}};
+$("out").onclick=()=>auth.signOut();
+const cleanPhone=v=>{let d=v.replace(/\D/g,"").replace(/^00/,"");return d.length==8?"216"+d:d};
+const cleanPage=v=>{v=v.trim();const id=v.match(/profile\.php\?id=(\d+)/);if(id)return id[1];
+ return v.replace(/^https?:\/\//,"").replace(/^(www\.|m\.|web\.)?(facebook\.com|fb\.com|m\.me)\//,"").split(/[?#]/)[0].replace(/\/+$/,"").split("/").pop()};
+$("num").onchange=e=>{const phone=cleanPhone(e.target.value);run(()=>conf.set({phone},{merge:true}))};
+$("fbk").onchange=e=>{const page=cleanPage(e.target.value);run(()=>conf.set({page},{merge:true}))};
+$("list").onchange=e=>{const id=e.target.dataset.price;if(id)run(()=>dishes.doc(id).update({price:Math.max(0,+e.target.value)||0}))};
+$("list").onclick=e=>{
+ const b=e.target.closest("[data-del]");if(!b)return;
+ if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=T[L].sure;return}
+ run(()=>dishes.doc(b.dataset.del).delete());
+};
+const shrink=f=>new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(f);
+ im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=700;const x=c.getContext("2d");x.fillStyle="#f1eee6";x.fillRect(0,0,700,700);
+  const s=Math.min(700/im.width,700/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,(700-w)/2,(700-h)/2,w,h);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.8))};
+ im.onerror=no;im.src=u});
+$("add").onsubmit=async e=>{
+ e.preventDefault();const ar=$("na").value.trim(),files=[...$("ph").files];
+ if(!ar||!files.length){say("need");return}
+ const btn=e.target.querySelector("button");btn.disabled=true;say("wait");
+ try{
+  const imgs=[];for(const f of files)imgs.push(await shrink(f));
+  if(imgs.join("").length>900000){say("big");return}
+  await dishes.add({ar,fr:$("nf").value.trim()||ar,price:Math.max(0,+$("pr").value)||0,imgs,t:Date.now()});
+  $("add").reset();say("done");
+ }catch(x){console.error(x);say("err")}finally{btn.disabled=false}
+};
+render();
+</script>
+</body>
+</html>
